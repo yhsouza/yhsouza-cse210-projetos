@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 
 public class Escritura
-{
+{           //classe para trazer o referencia para as escrituras//
     public Referencia _referencia;
     public List<Palavra> _palavras = new List<Palavra>();
 
@@ -21,7 +21,7 @@ public class Escritura
             _palavras.Add(palavra);
         }
     }
-
+        // classe para exibir as palavras na tela//
     public void Exibir()
     {
         Console.WriteLine(_referencia.Exibir());
@@ -33,12 +33,10 @@ public class Escritura
 
         Console.WriteLine();
     }
-
+        // classe quantas palavras vão ser ocultadas//
     public void OcultarPalavras(int quantidade)
     {
     Random sorteio = new Random();
-
-    
 
     for (int i = 0; i < quantidade; i++)
     {
@@ -63,7 +61,7 @@ public class Escritura
     }
 
     }
-
+    // classe para ocultar algumas palavras//
     public bool TodasOcultas()
     {
     foreach (Palavra palavra in _palavras)
