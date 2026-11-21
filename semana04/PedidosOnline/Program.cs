@@ -1,4 +1,7 @@
 
+//Autor: Yan Hagassy 
+//Objetivo do programa: Sistema de pedidos de produtos
+
 using System;
 
 class Program
