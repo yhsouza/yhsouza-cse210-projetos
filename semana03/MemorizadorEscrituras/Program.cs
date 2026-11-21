@@ -18,6 +18,8 @@ class Program
 
         string resposta = "";
 
+        // Desafio adicional a pessoa escolhe qual o nível que ela quer memorizar a escritura//
+
         Console.WriteLine("Escolha o nível de dificuldade:");
         Console.WriteLine("1 - Fácil");
         Console.WriteLine("2 - Médio");
