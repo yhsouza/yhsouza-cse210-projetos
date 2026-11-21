@@ -8,6 +8,7 @@ public class Palavra
         _oculta = true;
     }
 
+    //método//
     public string Exibir()
     {
         if (_oculta)
