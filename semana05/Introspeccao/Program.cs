@@ -1,6 +1,5 @@
 // Autor: Yan Hagassy Francisco Souza   
-// Objetivo do programa: Cria 
-//
+// Objetivo do programa: O programa é um aplicativo que oferece oportunidades de reflexão ao usuário.
 
 class Program
 {
