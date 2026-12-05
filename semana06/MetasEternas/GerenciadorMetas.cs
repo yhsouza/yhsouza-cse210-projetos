@@ -1,3 +1,4 @@
+
 public class GerenciadorMetas
 {
     private List<Meta> _metas = new List<Meta>();
@@ -66,10 +67,11 @@ public class GerenciadorMetas
         Console.WriteLine("  2. Meta Eterna");
         Console.WriteLine("  3. Meta de Checklist");
         Console.WriteLine("  4. Meta Negativa (mau hábito a evitar)");
+        Console.WriteLine("  5. Meta Progressiva (avançar aos poucos rumo a uma meta grande)");
         Console.Write("Que tipo de meta você gostaria de criar? ");
         string tipo = Console.ReadLine();
 
-        if (tipo != "1" && tipo != "2" && tipo != "3" && tipo != "4")
+        if (tipo != "1" && tipo != "2" && tipo != "3" && tipo != "4" && tipo != "5")
         {
             Console.WriteLine("Tipo inválido.");
             return;
@@ -80,9 +82,27 @@ public class GerenciadorMetas
         Console.Write("Qual é uma breve descrição dela? ");
         string descricao = Console.ReadLine();
 
-        string perguntaPontos = tipo == "4"
-            ? "Quantos pontos você perde cada vez que cair nesse hábito? "
-            : "Qual é a quantidade de pontos associada a esta meta? ";
+        
+        string unidade = "";
+        if (tipo == "5")
+        {
+            Console.Write("Em que unidade você mede o progresso (ex.: km, páginas, horas)? ");
+            unidade = Console.ReadLine().Replace("|", "").Trim();
+        }
+
+        string perguntaPontos;
+        if (tipo == "4")
+        {
+            perguntaPontos = "Quantos pontos você perde cada vez que cair nesse hábito? ";
+        }
+        else if (tipo == "5")
+        {
+            perguntaPontos = $"Quantos pontos você ganha por cada {unidade}? ";
+        }
+        else
+        {
+            perguntaPontos = "Qual é a quantidade de pontos associada a esta meta? ";
+        }
         int pontos = LerNumero(perguntaPontos);
 
         
@@ -102,9 +122,19 @@ public class GerenciadorMetas
             int bonus = LerNumero("Qual é o bônus por cumpri-la tantas vezes? ");
             meta = new MetaChecklist(nome, descricao, pontos, vezes, bonus);
         }
-        else
+        else if (tipo == "4")
         {
             meta = new MetaNegativa(nome, descricao, pontos);
+        }
+        else
+        {
+            int alvo = 0;
+            while (alvo <= 0)
+            {
+                alvo = LerNumero($"Quantos {unidade} você precisa alcançar no total? ");
+            }
+            int bonus = LerNumero("Qual é o bônus ao alcançar a meta inteira? ");
+            meta = new MetaProgressiva(nome, descricao, pontos, alvo, unidade, bonus);
         }
 
         _metas.Add(meta);
@@ -189,11 +219,11 @@ public class GerenciadorMetas
         string arquivo = Console.ReadLine();
 
         List<string> linhas = new List<string>();
-        linhas.Add(_pontuacao.ToString());   // primeira linha: a pontuação
+        linhas.Add(_pontuacao.ToString());   
 
         foreach (Meta meta in _metas)
         {
-            linhas.Add(meta.ObterTextoParaSalvar());   // polimorfismo de novo
+            linhas.Add(meta.ObterTextoParaSalvar());   
         }
 
         File.WriteAllLines(arquivo, linhas);
@@ -217,7 +247,6 @@ public class GerenciadorMetas
 
         for (int i = 1; i < linhas.Length; i++)
         {
-            
             string[] tipoEDados = linhas[i].Split(':', 2);
             string tipo = tipoEDados[0];
             string[] d = tipoEDados[1].Split('|');
@@ -242,13 +271,18 @@ public class GerenciadorMetas
                 case "MetaNegativa":
                     _metas.Add(new MetaNegativa(nome, descricao, pontos));
                     break;
+                case "MetaProgressiva":
+                    _metas.Add(new MetaProgressiva(nome, descricao, pontos,
+                        alvo: int.Parse(d[3]), unidade: d[4], bonus: int.Parse(d[5]),
+                        progresso: int.Parse(d[6])));
+                    break;
             }
         }
 
         Console.WriteLine("Metas carregadas!");
     }
- 
-        private int LerNumero(string pergunta)
+
+    private int LerNumero(string pergunta)
     {
         while (true)
         {
