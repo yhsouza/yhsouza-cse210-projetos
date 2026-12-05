@@ -1,10 +1,19 @@
-// Autor: Yan Hagassy Francisco Souza   
-// Objetivo do programa: O programa é um aplicativo que oferece oportunidades de reflexão ao usuário.
+// Auto: Yan Hagassy Francisco Souza
+// - O programa mantém um registro de quantas vezes cada atividade foi realizada
+//   e do tempo total de prática (classe RegistroAtividades).
+// - O registro é salvo no arquivo "registro.txt", então continua existindo
+//   mesmo depois de fechar o programa.
+// - Uma nova opção no menu ("Ver estatísticas") mostra esse registro.
+// - Na atividade de reflexão, as perguntas não se repetem até todas serem usadas.
+// - A duração digitada é validada (só aceita números inteiros maiores que zero).
 
+// Ponto de entrada do programa: mostra o menu e chama a atividade escolhida
 class Program
 {
     static void Main(string[] args)
     {
+        RegistroAtividades registro = new RegistroAtividades();
+
         while (true)
         {
             Console.Clear();
@@ -12,13 +21,13 @@ class Program
             Console.WriteLine("  1. Iniciar atividade de respiração");
             Console.WriteLine("  2. Iniciar atividade de reflexão");
             Console.WriteLine("  3. Iniciar atividade de listagem");
-            Console.WriteLine("  4. Sair");
+            Console.WriteLine("  4. Ver estatísticas");
+            Console.WriteLine("  5. Sair");
             Console.Write("Selecione uma opção do menu: ");
 
             string escolha = Console.ReadLine();
 
-            // Variável do tipo da classe PAI guardando um objeto de uma classe FILHA.
-            // Isso só funciona por causa da herança (é o polimorfismo).
+           
             Atividade atividade = null;
 
             switch (escolha)
@@ -33,6 +42,9 @@ class Program
                     atividade = new AtividadeListagem();
                     break;
                 case "4":
+                    registro.MostrarEstatisticas();
+                    continue;
+                case "5":
                     Console.WriteLine("Até a próxima!");
                     return;
                 default:
@@ -41,8 +53,11 @@ class Program
                     continue;
             }
 
-            // Mesmo comando para as três atividades; cada uma faz a sua parte
+            
             atividade.Executar();
+
+            
+            registro.Registrar(atividade);
         }
     }
 }

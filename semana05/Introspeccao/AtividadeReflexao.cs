@@ -1,7 +1,5 @@
-// CLASSE FILHA: AtividadeReflexao "é uma" Atividade
 public class AtividadeReflexao : Atividade
 {
-    // Dados que só esta atividade tem
     private List<string> _temas = new List<string>
     {
         "Pense em uma vez em que você defendeu outra pessoa.",
@@ -48,7 +46,7 @@ public class AtividadeReflexao : Atividade
 
         Console.Clear();
 
-        // Copia as perguntas para não repetir nenhuma até usar todas
+        
         List<string> restantes = new List<string>(_perguntas);
         DateTime fim = DateTime.Now.AddSeconds(Duracao);
 

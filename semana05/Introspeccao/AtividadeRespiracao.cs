@@ -1,7 +1,6 @@
-// CLASSE FILHA: AtividadeRespiracao "é uma" Atividade
 public class AtividadeRespiracao : Atividade
 {
-    // ": base(...)" chama o construtor da classe pai passando nome e descrição
+    
     public AtividadeRespiracao()
         : base("Atividade de Respiração",
                "Esta atividade ajudará você a relaxar, inspirando e expirando lentamente. " +
@@ -9,7 +8,7 @@ public class AtividadeRespiracao : Atividade
     {
     }
 
-    // "override" = substitui o método vazio da classe pai pela versão da respiração
+    
     protected override void ExecutarAtividade()
     {
         DateTime fim = DateTime.Now.AddSeconds(Duracao);

@@ -1,4 +1,3 @@
-// CLASSE FILHA: AtividadeListagem "é uma" Atividade
 public class AtividadeListagem : Atividade
 {
     private List<string> _temas = new List<string>

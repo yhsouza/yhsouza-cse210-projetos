@@ -1,31 +1,26 @@
-// CLASSE BASE (classe "pai")
-// Tudo o que as três atividades têm em comum fica aqui:
-// nome, descrição, duração, mensagem inicial, mensagem final e as animações.
-// As classes filhas herdam tudo isso e só escrevem o que é diferente.
 public class Atividade
 {
-    // Propriedades (o que toda atividade TEM)
-    // "protected set" = só esta classe e as filhas podem alterar o valor
+    
     public string Nome { get; protected set; }
     public string Descricao { get; protected set; }
-    public int Duracao { get; protected set; }   // em segundos
+    public int Duracao { get; protected set; }   
 
-    // Construtor: roda quando a atividade é criada com "new"
+   
     public Atividade(string nome, string descricao)
     {
         Nome = nome;
         Descricao = descricao;
     }
 
-    // Método que roda a atividade inteira: início -> parte específica -> fim
+    
     public void Executar()
     {
         MostrarMensagemInicial();
-        ExecutarAtividade();      // cada filha faz a sua versão deste método
+        ExecutarAtividade();      
         MostrarMensagemFinal();
     }
 
-    // "virtual" + "protected": as filhas devem sobrescrever (override) este método
+    
     protected virtual void ExecutarAtividade()
     {
     }
@@ -56,7 +51,7 @@ public class Atividade
         MostrarSpinner(4);
     }
 
-    // Pergunta a duração e só aceita um número inteiro maior que zero
+    
     private int LerDuracao()
     {
         while (true)
@@ -73,7 +68,7 @@ public class Atividade
         }
     }
 
-    // Animação de "spinner" girando: | / - \
+    
     public void MostrarSpinner(int segundos)
     {
         string[] quadros = { "|", "/", "-", "\\" };
@@ -84,19 +79,19 @@ public class Atividade
         {
             Console.Write(quadros[i % quadros.Length]);
             Thread.Sleep(250);
-            Console.Write("\b \b");   // apaga o caractere anterior
+            Console.Write("\b \b");   
             i++;
         }
     }
 
-    // Contagem regressiva: 5 4 3 2 1
+    
     public void MostrarContagemRegressiva(int segundos)
     {
         for (int i = segundos; i > 0; i--)
         {
             Console.Write(i);
             Thread.Sleep(1000);
-            // apaga o número (pode ter mais de um dígito)
+            
             string apagar = new string('\b', i.ToString().Length);
             Console.Write(apagar + new string(' ', i.ToString().Length) + apagar);
         }
