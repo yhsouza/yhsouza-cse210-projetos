@@ -1,9 +1,16 @@
-using System;
-
 class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Olá, Mundo! Este é o Projeto MonitoramentoExercicios.");
+        // Uma ÚNICA lista do tipo da classe base guardando atividades diferentes
+        List<Atividade> atividades = new List<Atividade>();
+
+        atividades.Add(new Corrida(new DateTime(2022, 11, 3), 30, 4.8));
+        atividades.Add(new Ciclismo(new DateTime(2022, 11, 4), 45, 20));
+        atividades.Add(new Natacao(new DateTime(2022, 11, 5), 40, 30));
+        foreach (Atividade atividade in atividades)
+        {
+            Console.WriteLine(atividade.ObterResumo());
+        }
     }
 }
